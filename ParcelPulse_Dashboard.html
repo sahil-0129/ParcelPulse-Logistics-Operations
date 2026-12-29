@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParcelPulse · Logistics Operations</title><meta name="description" content="Explore shipment costs, delivery performance, seller accounts and exception workflows in an interactive logistics portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f26529'/%3E%3Cpath d='M6 11L16 5L26 11V22L16 28L6 22ZM6 11L16 17L26 11M16 17V28' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box} :root{--ink:#192333;--muted:#627083;--border:#e2e6eb;--hot:#e65316;--soft:#fff1e9;--green:#08795e;--teal:#149d83;--side:225px;--paper:#f6f7fa;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+body,h1,h2,h3,p{margin:0}body{font-size:1rem}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,select,input,textarea{border:1px solid #dce1e7;background:#fff;border-radius:8px;font-size:.875rem;padding:0 13px;min-height:39px;max-width:100%}select{appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%234a5568' stroke-width='2'/%3E%3C/svg%3E") right 11px center no-repeat}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;white-space:nowrap;transition:.15s}button:hover{background:#f4f6f9;border-color:#bcc6d4}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus,select:focus,textarea:focus,tr:focus-visible,summary:focus-visible{outline:3px solid #ffb593;outline-offset:1px}.icon{width:18px;height:18px;flex:none;vertical-align:middle}.primary{color:#fff;background:#dd4c0e;border-color:#dd4c0e;box-shadow:0 1px 2px #a13c0b20}.primary:hover{background:#bf3d09;color:white;border-color:#bf3d09}.plain,.link,nav button,.sidebottom button{background:none;border:0;min-height:32px;padding:5px}.link{color:#bf4009}.link:hover{background:var(--soft)}.flex,.row,.controls,.legend,.item,.tag{display:flex;align-items:center;gap:10px}.row{justify-content:space-between}.wrap{flex-wrap:wrap}p{line-height:1.54;color:var(--muted)}small,.small,.eyebrow{font-size:.8125rem;color:var(--muted)}.muted{color:var(--muted)}.eyebrow{text-transform:uppercase;font-size:.75rem;letter-spacing:1.35px;font-weight:650}
+aside{width:var(--side);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;background:white;border-right:1px solid var(--border);padding:0 15px 18px;overflow-y:auto;z-index:9}.brand{height:80px;display:flex;gap:9px;align-items:center;padding:0 9px;font-size:1.39rem;letter-spacing:-1px;font-weight:750;flex:none}.brand svg{width:34px;height:37px}.brand b{color:var(--hot);font-weight:inherit}nav button,.sidebottom button{justify-content:flex-start;width:100%;padding:0 13px;color:#515f73;height:43px;gap:12px;margin:2px 0;font-weight:500;font-size:.91rem}nav button .icon,.sidebottom .icon{width:19px;height:19px}nav .eyebrow{padding:20px 13px 9px;color:#788598;font-size:.75rem}nav button.active,nav button.active:hover{background:var(--soft);color:#c7420a;font-weight:650}.count{margin-left:auto;padding:3px 7px;border-radius:6px;color:#bf4013;background:#fff0e9;font-size:.75rem}.sidebottom{margin-top:auto;padding-top:32px}.user{border-top:1px solid var(--border);padding:20px 7px 0;margin-top:16px;font-size:.875rem}.user small{display:block;margin-top:4px}.avatar{border-radius:50%;width:36px;height:36px;background:#e8edf4;color:#314866;display:grid;place-items:center;font-weight:650}
+main{margin-left:var(--side)}header{background:white;border-bottom:1px solid var(--border);height:68px;padding:0 3%;font-size:.875rem}.crumb{color:#69778a;gap:14px}.crumb b{font-weight:550;color:var(--ink)}.crumb div{color:#b5bcc6}.tag{font-size:.8125rem;color:#5d6878;background:#f2f4f7;border-radius:20px;padding:6px 11px;gap:6px;font-weight:550}.tag .icon{width:15px;height:15px}.pill{font-size:.8125rem;font-weight:600;display:inline-flex;align-items:center;border-radius:6px;padding:5px 8px;gap:5px;white-space:nowrap}.pill i,.dot{width:9px;height:9px;display:inline-block;border-radius:50%;flex:none}.body{width:94%;max-width:1560px;margin:auto;padding:30px 0}.intro{margin-bottom:23px}.intro p{font-size:.89rem;margin-top:6px}.controls{gap:9px;flex-wrap:wrap}h1{font-size:clamp(1.55rem,2.3vw,2rem);font-weight:675;letter-spacing:-1.05px}h2{font-size:1.1rem;letter-spacing:-.4px;font-weight:650}h3{font-size:1rem}button.calendar{gap:9px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}.panel,.metric{border-radius:14px;border:1px solid var(--border);background:white;box-shadow:0 2px 4px #192b4203;min-width:0}.metric{padding:18px 19px 17px;position:relative;overflow:hidden}.metric .flex{gap:9px;font-size:.9rem;font-weight:550;color:#49596b}.metric .pic{width:31px;height:31px;display:grid;place-items:center;background:var(--bg);border-radius:9px;color:var(--color)}.big{font-size:clamp(1.7rem,2.25vw,2.2rem);letter-spacing:-1.15px;font-weight:670;line-height:1.15;margin:13px 0 12px;font-variant-numeric:tabular-nums}.spark{position:absolute;right:6%;width:35%;height:42px;bottom:43px}.change{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:7px;white-space:nowrap}.change strong{font-size:.8rem;font-weight:600;padding:3px 6px;border-radius:5px}.pos{background:#e5f7ef;color:#087957}.neg{background:#ffefec;color:#b93e25}.neutral{background:#f0f3f7;color:#576477}
+.charts{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:20px;margin-bottom:20px}.chart,.breakdown{padding:20px 22px 16px;display:flex;flex-direction:column}.legend{font-size:.81rem;color:#58687c;gap:18px;margin:11px 0 6px}.legend i{display:inline-block;width:18px;border-top:3px solid #f46425;margin:0 6px 3px 0}.legend i.dash{border-top:2px dashed #9eafc6}.chart select{min-height:32px;font-size:.8125rem;padding-left:10px}.plot{position:relative;min-height:215px;flex:1;margin-top:6px}.plot svg{position:absolute;width:100%;height:100%;overflow:visible}.hint{position:absolute;pointer-events:none;padding:10px 13px;line-height:1.7;background:#172536;color:white;border-radius:8px;font-size:.8125rem;box-shadow:0 3px 12px #0001;z-index:2;white-space:nowrap}.ring{width:158px;aspect-ratio:1;position:relative;margin:15px auto}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.middle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;pointer-events:none}.middle b{letter-spacing:-.8px;font-size:1.42rem}.statrows{display:grid;gap:1px}.statrows button{border:none;border-radius:5px;padding:0;justify-content:space-between;min-height:27px;font-weight:500}.statrows button b{font-size:.87rem;font-weight:600}.statrows button small{display:inline-block;text-align:right;min-width:54px}.statrows .flex{gap:8px}.table-head{padding:16px 21px;min-height:65px}.tablewrap{overflow-x:auto;max-width:100%}.tablepanel{overflow:hidden;margin-bottom:20px}table{border-collapse:collapse;text-align:left;width:100%;font-size:.885rem;font-variant-numeric:tabular-nums}td,th{padding:14px 19px;white-space:nowrap;border-top:1px solid #e8ebf0}th{font-weight:550;font-size:.805rem;background:#f8fafc;color:#58677a;padding-block:11px}th button{background:none;font:inherit;border:0;padding:0;min-height:18px;gap:5px}tbody tr[data-act]{cursor:pointer}tbody tr[data-act]:hover{background:#fafbfc}.mark{border-radius:8px;font-size:.84rem;font-weight:750;display:grid;place-items:center;width:30px;height:30px}.mark .icon{width:18px;height:18px}.item{font-weight:590}.bar{height:6px;width:65px;border-radius:12px;background:#e8eef0;overflow:hidden;display:inline-block;margin-left:9px;vertical-align:middle}.bar i{display:block;height:100%;background:#14a187;border-radius:10px}.pagebar{border-top:1px solid var(--border);padding:12px 20px;font-size:.85rem;color:var(--muted)}.pagebar button{min-height:33px}.empty{text-align:center;padding:50px 16px}.empty p{font-size:.9375rem;margin:8px auto 18px}.help{font-size:.885rem;color:var(--muted);line-height:1.55}.toolbar{margin-bottom:19px}.toolbar input{min-width:225px}.chiprow{display:flex;flex-wrap:wrap;gap:7px;margin:-6px 0 15px}.chiprow button{background:#fff2ea;border-color:#ffdfcc;color:#a83e12;min-height:32px}.notice{padding:15px 17px;border:1px solid #dde5ed;background:#fff;border-radius:10px;font-size:.9rem;line-height:1.55;margin-bottom:18px}.notice .icon{color:#d7541e}.notice strong{font-weight:650}.mobile,.shade{display:none}
+dialog{color:var(--ink);width:490px;max-width:96vw;max-height:93dvh;overflow:auto;box-shadow:0 20px 70px #15223625;border:none;border-radius:17px;padding:0}dialog::backdrop{background:#10243955;backdrop-filter:blur(2px)}dialog .top{border-bottom:1px solid var(--border);padding:16px 22px}dialog h2{font-size:1.23rem}.pad{padding:22px}.stack{display:grid;gap:17px}.stack>*{min-width:0}label{display:grid;gap:7px;font-weight:550;font-size:.9rem}label>*{width:100%;font-weight:400}label select{width:100%;min-width:0}input[type=file]{padding:10px}.actions{justify-content:flex-end;margin-top:5px}.actions button:first-child:not(:last-child){margin-right:auto}textarea{padding:10px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.kv{display:grid;gap:5px;overflow-wrap:anywhere;font-size:.92rem}.kv strong{font-weight:600}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:10px;background:#132235;color:white;padding:13px 20px;font-size:.9rem;z-index:20;box-shadow:0 4px 15px #0002}#toast:empty{display:none}details{line-height:1.6;font-size:.92rem}summary{cursor:pointer;font-weight:600}details p{margin-top:6px}.error{color:#b42e18;font-size:.9rem}.error:empty{display:none}.risk{color:#b74420}.statusbox{padding:12px 14px;background:var(--paper);border-radius:9px}.nowrap{white-space:nowrap}.ellipsis{max-width:205px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:1550px){.chart,.breakdown{padding:24px 27px}.ring{width:184px}.cards{gap:20px}.metric{padding:22px}.body{padding-top:36px}}
+@media(max-width:1210px){:root{--side:202px}.metric{padding:15px 13px}.cards,.charts{gap:12px}.change{font-size:.75rem;gap:5px}.chart,.breakdown{padding:17px}.spark{width:28%}.intro{flex-wrap:wrap}.brand{font-size:1.28rem;padding:0 4px}.metric .flex{font-size:.86rem}.body{width:95%}}
+@media(max-width:1060px){:root{--side:0px}aside{width:240px;display:none}.mobile{display:inline-flex}body.menu aside{display:flex}body.menu .shade{position:fixed;display:block;inset:0;background:#1f2b3955;z-index:8}.body{width:94%}}
+@media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.breakdown{display:grid;grid-template-columns:38% auto;align-items:center}.breakdown h2{grid-column:1/-1}.statrows button{min-height:34px}.controls{gap:7px}.body{padding-top:21px}.spark{width:35%}.chart .legend{margin-top:16px}.intro{gap:16px}.ring{width:80%;max-width:166px}.crumb span,.crumb div{display:none}}
+@media(max-width:570px){header{padding:0 12px;height:58px}.body{width:92%}.intro{margin-bottom:16px}.controls button{padding:0 9px;font-size:.83rem;gap:6px}.controls button .icon{width:16px}.metric{padding:13px 11px}.metric .flex{gap:6px;font-size:.815rem}.metric .pic{width:25px;height:25px;border-radius:7px}.metric .pic svg{width:16px}.spark{width:27%;height:29px;bottom:43px}.big{font-size:1.55rem;margin:12px 0}.cards{gap:9px;margin-bottom:13px}.change{flex-wrap:wrap;gap:3px;white-space:normal}.change strong{font-size:.75rem;padding:3px 4px}.change span{font-size:0}.change span:before{content:'vs prior';font-size:.75rem}.chart,.breakdown{padding:15px 13px}.charts{margin-bottom:13px}.plot{min-height:187px}.legend{gap:13px}.breakdown{grid-template-columns:1fr}.ring{width:150px}.statrows button{min-height:30px}.table-head,.pagebar{padding:12px 14px}.table-head{flex-wrap:wrap}h2{font-size:1.02rem}td,th{padding:12px 14px}.crumb{gap:4px}.tag{padding:6px 8px}.tag .icon,.crumb b{display:none}.toolbar input{width:100%}.toolbar select{max-width:100%}.pad{padding:17px}.grid2{gap:12px}.notice{align-items:flex-start}.pagebar button{font-size:.8rem;padding-inline:9px}.pagebar .flex{gap:6px}}
+@media(max-width:385px){.spark{display:none}.metric .flex{font-size:.78rem}.metric .pic{width:22px;height:22px}.controls button{font-size:.795rem;padding:0 8px}.controls .calendar .icon:last-child{display:none}.body{width:94%}}
+</style></head>
+<body><div id="shell"></div><dialog id="popup"></dialog><div id="toast" role="status"></div>
+<script>/* Shipment-level metrics. Dates are calendar days, represented as ISO strings. */
+const Analytics=(()=>{
+const day=86400000,iso=t=>new Date(t).toISOString().slice(0,10), shift=(d,n)=>iso(Date.parse(d)+day*n);
+const fields=['awb','shipped','promised','delivered','status','carrier','seller','city','payment','freight','order_value'];
+const states=['Delivered','In transit','RTO','Exception'];
+const datestr=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&iso(d)===d&&d>='2000-01-01'&&d<='2099-12-31';
+function sample(end='2026-12-29'){
+ let seed=1517;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ const pick=a=>a[Math.floor(rand()*a.length)],rows=[];
+ const carriers=['Swiftline','NorthStar','ParcelJet','Roadway','Relay Express'];
+ const cities=['Mumbai','Delhi','Hyderabad','Pune','Kolkata','Bengaluru','Jaipur','Lucknow','Chennai','Ahmedabad'];
+ const sellers=['Indigo Home','Urban Pantry','Luma Beauty','Hill & Vine','Kite Audio','Aster Living','Trail Goods','Paper Mill','Marigold','Ridge Apparel','Everyday Co','Trellis'];
+ for(let i=0;i<90;i++){
+ let shipped=shift(end,i-89),num=Math.round((186+i*2.23+51*Math.sin(i*.55)+25*Math.sin(i*1.4)+rand()*81)*(i===82?1.22:1));
+ for(let j=0;j<num;j++){
+ const k=Math.floor(rand()**1.35*5),carrier=carriers[k],seller=pick(sellers),city=pick(cities),payment=rand()<(seller==='Luma Beauty'?.76:.38)?'COD':'Prepaid',sla=pick([2,3,3,4,5]);
+ const promised=shift(shipped,sla),late=rand()<[.046,.075,.105,.17,.081][k]+(city==='Kolkata'&&k===3?.23:0);
+ const delivery=shift(shipped,late?sla+pick([1,2,3,5]):Math.max(1,sla-pick([0,0,1,1,2])));
+ const ret=rand()<(payment==='COD'?.127:.023)+(seller==='Luma Beauty'?.04:0)+(k===3?.035:0);
+ const stuck=rand()<.028&&i>=62;
+ const status=stuck?'Exception':ret&&shift(shipped,5)<=end?'RTO':delivery>end||ret?'In transit':'Delivered';
+ rows.push({awb:'PP'+(7243100+rows.length),shipped,promised,delivered:status==='Delivered'?delivery:'',status,carrier,seller,city,payment,freight:Math.round([70,59,62,49,65][k]+rand()*44),order_value:Math.round(299+rand()*3200)});
+ }}
+ return rows
+}
+function splitCSV(str){
+ if(str.length>12000000)throw Error('Use a CSV file under 12 MB.')
+ const data=[];let row=[],s='',quoted=false,closed=false;
+ str=str.replace(/^\uFEFF/,'');
+ for(let i=0;i<=str.length;i++){
+ let c=i===str.length?'\n':str[i];
+ if(quoted){if(c==='"'){if(str[i+1]==='"'){s+='"';i++}else{quoted=false;closed=true}}else s+=c;continue}
+ if(c==='"'&&s===''&&!closed)quoted=true;
+ else if(c===','||c==='\r'||c==='\n'){row.push(s.trim());s='';closed=false;if(row.length>50)throw Error('Too many columns. Use the template.');
+ if(c!==','){if(row.some(Boolean))data.push(row);row=[];if(c==='\r'&&str[i+1]==='\n')i++}}
+ else if(closed||c==='"')throw Error('Invalid CSV quotes near record '+(data.length+1));else s+=c;
+ if(data.length>50001)throw Error('Limit the file to 50,000 shipments.')
+ }
+ if(quoted)throw Error('Missing closing quote.');return data
+}
+function parse(str,asof){
+ if(!datestr(asof))throw Error('Select the reporting date.');
+ const [head,...data]=splitCSV(str);if(!head||!data.length)throw Error('Include a header and at least one shipment.');
+ const keys=head.map(x=>x.toLowerCase());if(new Set(keys).size!==keys.length)throw Error('Duplicate column name.');
+ let missing=fields.filter(k=>!keys.includes(k));if(missing.length)throw Error('Missing columns: '+missing.join(', '));
+ const seen=new Set();return data.map((values,i)=>{
+ let fail=s=>{throw Error('Record '+(i+1)+': '+s)};
+ if(values.length!==head.length)fail('column count differs from header.');
+ const r=Object.fromEntries(fields.map(k=>[k,values[keys.indexOf(k)]]));
+ for(let k of fields)if((!r[k]&&k!=='delivered')||r[k].length>100||/[\x00-\x1f]/.test(r[k]))fail('check '+k+'.');
+ if(seen.has(r.awb))fail('duplicate AWB.');seen.add(r.awb);
+ if(!states.includes(r.status)||!['COD','Prepaid'].includes(r.payment))fail('check status or payment format.');
+ if(!datestr(r.shipped)||!datestr(r.promised)||r.shipped>asof||r.promised<r.shipped)fail('invalid shipping or promise date.');
+ if(r.status==='Delivered'?(!datestr(r.delivered)||r.delivered<r.shipped||r.delivered>asof):!!r.delivered)fail('delivery date conflicts with status or reporting date.');
+ for(let k of ['freight','order_value']){if(!/^\d{1,9}(\.\d{1,2})?$/.test(r[k]))fail('invalid '+k+'.');r[k]=Number(r[k])}
+ return r
+ })
+}
+const csv=(rows,cols=fields)=>[cols,...rows.map(r=>cols.map(c=>r[c]??''))].map(a=>a.map(x=>'"'+(typeof x==='string'&&/^[\s]*[=+@\-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+const issue=(r,asof)=>r.status==='Exception'||(r.status==='In transit'&&r.promised<asof);
+function group(rows,k){const g=new Map;for(let r of rows){let key=r[k];if(!g.has(key))g.set(key,[]);g.get(key).push(r)}return g}
+const rate=(n,d)=>d?n/d*100:null;
+function metrics(rows,asof){
+ let n=rows.length,del=0,on=0,ret=0,cost=0,risk=0,value=0,cod=0;
+ for(let r of rows){if(r.status==='Delivered'){del++;if(r.delivered<=r.promised)on++}if(r.status==='RTO')ret++;
+ cost+=r.freight;if(issue(r,asof)){risk++;value+=r.order_value}if(r.payment==='COD')cod++}
+ return {n,del,on,ret,risk,cost,value,otd:rate(on,del),rto:rate(ret,del+ret),avg:n?cost/n:null,cod:rate(cod,n)}
+}
+const windowRows=(rows,d,n)=>{const start=shift(d,1-n);return rows.filter(r=>r.shipped>=start&&r.shipped<=d)};
+return {sample,states,fields,shift,iso,parse,csv,metrics,issue,windowRows,group,datestr}
+})();
+if(typeof module!=='undefined')module.exports=Analytics;
+</script><script>'use strict';
+const A=Analytics, $=id=>document.getElementById(id);
+const paths={
+ overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v4',
+ truck:'M2 17V5h12v12H8M14 9h4l4 5v3h-2M2 17h2M14 17h2M8 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ alert:'M10.4 4a1.8 1.8 0 0 1 3.2 0L22 19a1.5 1.5 0 0 1-1.4 2H3.4A1.5 1.5 0 0 1 2 19zM12 10v4m0 3v.15',
+ users:'M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a3.7 3.7 0 0 1 0 7m2 4a4 4 0 0 1 4 4v2',
+ store:'M4 11v10h16V11M3 4h18l1 6a3 3 0 0 1-5 1 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-1zM9 21v-6h6v6',
+ calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18',
+ filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',upload:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+ db:'M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+ rupee:'M6 4h12M6 9h12M7 4h3a5 5 0 0 1 0 10H7l8 7',return:'M4 10l5-5M4 10l5 5M4 10h11a5 5 0 0 1 0 10h-3',
+ close:'M6 6l12 12M18 6 6 18',down:'M6 9l6 6 6-6',menu:'M3 6h18M3 12h18M3 18h18',
+ bolt:'M14 2 4 14h7l-1 8 10-12h-7z',mount:'M2 20 11 4l5 9 2-3 5 10z',plane:'M2 9 22 2l-7 20-4-9zM11 13 22 2',road:'M8 4 3 21M16 4l5 17M12 6v3m0 5v4',stack:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.25'
+};
+const ico=k=>'<svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const fmt=n=>n==null?'—':n.toLocaleString('en-IN',{maximumFractionDigits:0}),pct=v=>v==null?'—':v.toFixed(1)+'%',cash=v=>v==null?'—':'₹'+fmt(v), date=(d,y=false)=>d?new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',...(y?{year:'numeric'}:{}),timeZone:'UTC'}):'—';
+const btn=(action,text,cls='',val='',attrs='')=>'<button type="button" data-act="'+action+'" data-v="'+esc(val)+'" class="'+cls+'" '+attrs+'>'+text+'</button>';
+const options=(a,sel)=>a.map(x=>'<option '+(sel===x?'selected':'')+' value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+const select=(name,values,sel,all='')=>'<select id="'+name+'" aria-label="'+name+'">'+(all?'<option value="">'+esc(all)+'</option>':'')+options(values,sel)+'</select>';
+const C=['#159981','#447bea','#f37035','#8b64db'],tones=['#07705d','#2859ac','#b34412','#7340b5'];
+const labels={overview:'Overview',shipments:'Shipments',exceptions:'Exceptions',carriers:'Carriers',sellers:'Sellers'};
+const titles={overview:'Operations overview',shipments:'Shipment explorer',exceptions:'Exception queue',carriers:'Carrier performance',sellers:'Seller accounts'};
+const modes=['Open','In progress','Resolved'],demoDay='2026-12-29';
+let end=demoDay,data=A.sample(end),demo=true,persist=true,work=new Map(),page='overview',days=30,to=end,filter={},query='',stage='',sort='n',dir=-1,pg=0,measure='Shipments',view=[],older=[],out=[],grouped=[],chartData=[],rowsShown=[],toastTimer;
+function readWork(){try{work=new Map(JSON.parse(localStorage.getItem('pp-demo-1')||'[]'))}catch{work=new Map();persist=false}}
+readWork();
+const task=r=>work.get(r.awb)||{stage:'Open',owner:'',note:''};
+const tag=(name,color,bg)=>'<span class="pill" style="color:'+color+';background:'+bg+'">'+esc(name)+'</span>';
+const stat=s=>tag(s,tones[A.states.indexOf(s)],C[A.states.indexOf(s)]+'18');
+const tab=(id,icon,extra='')=>btn('page',ico(icon)+labels[id]+extra,page===id?'active':'',id,page===id?'aria-current="page"':'');
+function compute(){
+ let arr=data.filter(r=>Object.entries(filter).every(([k,v])=>!v||r[k]===v));
+ view=A.windowRows(arr,to,days);older=A.windowRows(arr,A.shift(to,-days),days);
+}
+function render(){
+ compute();const open=view.filter(r=>A.issue(r,end)&&task(r).stage!=='Resolved').length;
+ let nf=Object.keys(filter).length;
+ $('shell').innerHTML=`<div class="shade" data-act="menu"></div><aside><div class="brand"><svg viewBox="0 0 36 38" aria-hidden="true"><path fill="#ff793e" d="M2 9 18 0l16 9-16 9z"/><path fill="#f55813" d="M2 12l14.5 8v17L2 28z"/><path fill="#d7470b" d="M20 20l14-8v16l-14 9z"/><path stroke="white" stroke-width="2.8" d="M10 4l16 9v8" fill="none"/></svg><span>Parcel<b>Pulse</b></span></div>
+ <nav><div class="eyebrow">Workspace</div>${tab('overview','overview')+tab('shipments','box')+tab('exceptions','alert','<span class="count">'+fmt(open)+'</span>')}<div class="eyebrow">Performance</div>${tab('carriers','truck')+tab('sellers','store')}</nav>
+ <div class="sidebottom">${btn('data',ico('db')+'Data source')+btn('guide',ico('book')+'Metric guide')}<div class="user flex"><div class="avatar">SS</div><div><strong>Sahil Singh</strong><small>Analytics portfolio</small></div></div></div></aside>
+ <main><header class="row"><div class="flex crumb">${btn('menu',ico('menu'),'plain mobile','','aria-label="Toggle navigation"')}<span>Workspace</span><div>/</div><b>${labels[page]}</b></div><div class="flex">${btn('data',ico('db')+(demo?'Demo data':'Imported CSV'),'tag plain')}${btn('import',ico('upload')+'Import CSV')}</div></header>
+ <div class="body"><div class="row intro"><div><h1>${titles[page]}</h1><p>${date(A.shift(to,1-days))} – ${date(to,true)} &nbsp; · &nbsp; ${demo?'Simulated shipments':'CSV snapshot'}${to!==end?' as of '+date(end,true):''}</p></div>
+ <div class="controls">${btn('dates',ico('calendar')+(to===end?'Last '+days+' days':date(A.shift(to,1-days))+' – '+date(to))+ico('down'),'calendar')}${btn('filters',ico('filter')+'Filters'+(nf?' ('+nf+')':''))}${btn('export',ico('download')+'Export','primary')}</div></div>
+ ${nf?'<div class="chiprow">'+Object.entries(filter).map(([k,v])=>btn('remove',esc(v)+ico('close'),'',k)).join('')+btn('clear','Clear all','link')+'</div>':''}
+ <div id="content"></div><div class="row wrap help"><span>${demo?'Synthetic data for demonstration':'Local session only'} · Snapshot ${date(end,true)}</span>${btn('guide',ico('info')+'How metrics work','plain')}</div></div></main>`;
+ if(page==='overview')overview();else if(page==='shipments'||page==='exceptions')list();else rankings()
+}
+function series(rows,n,last,key){
+ const g=A.group(rows,'shipped');
+ return Array.from({length:n},(_,i)=>{let d=A.shift(last,i-n+1),arr=g.get(d)||[],m=A.metrics(arr,end);return {d,v:m[key]}});
+}
+function spark(vals,col,id){
+ const valid=vals.filter(v=>v!=null);if(valid.length<2)return '';
+ let min=Math.min(...valid),diff=Math.max(...valid)-min||1;
+ let xy=vals.map((v,i)=>[2+i*96/Math.max(1,vals.length-1),v==null?null:32-27*(v-min)/diff]).filter(p=>p[1]!=null);
+ let d='M'+xy[0].join(' ');for(let i=1;i<xy.length;i++){let [x,y]=xy[i],p=xy[i-1],mid=(x+p[0])/2;d+=' C'+[mid,p[1],mid,y,x,y].join(' ')}
+ return `<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="s${id}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${col}" stop-opacity=".18"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path fill="url(#s${id})" d="${d} L${xy.at(-1)[0]} 40 L${xy[0][0]} 40Z"/><path d="${d}" stroke="${col}" fill="none" stroke-width="2.1" vector-effect="non-scaling-stroke"/></svg>`
+}
+function cards(){
+ const m=A.metrics(view,end),b=A.metrics(older,end);
+ const coverage=data.some(r=>r.shipped<=A.shift(to,1-2*days));
+ return '<div class="cards">'+[['Total shipments','n','box','#f36321',fmt],['On-time delivery','otd','check','#119675',pct],['RTO rate','rto','return','#7e53d4',pct],['Avg. freight cost','avg','rupee','#3679d8',cash]].map(([name,k,icon,col,format])=>{
+ let rate=k==='rto'||k==='otd',v=m[k],prev=b[k],delta=(!coverage||v==null||prev==null||(!rate&&!prev))?null:rate?v-prev:(v-prev)/prev*100;
+ const trend=delta==null?'No prior comparison':('<strong class="'+(Math.abs(delta)<.05?'neutral':(k==='rto'||k==='avg'?delta<0:delta>0)?'pos':'neg')+'">'+(delta>=.05?'+':delta<=-.05?'−':'')+Math.abs(delta).toFixed(1)+(rate?' pp':'%')+'</strong><span>vs prior '+days+'d</span>');
+ return `<article class="metric"><div class="flex"><div class="pic" style="--bg:${col}14;--color:${col}">${ico(icon)}</div>${name}</div><div class="big">${format(v)}</div>${v==null||String(format(v)).length>7?'':spark(series(view,Math.min(14,days),to,k).map(x=>x.v),col,k)}<div class="change">${trend}</div></article>`
+ }).join('')+'</div>'
+}
+function overview(){
+ if(!view.length){$('content').innerHTML=empty();return}
+ let counts=A.group(view,'status'),start=0;
+ const stats=A.states.map((s,i)=>{let n=counts.get(s)?.length||0,p=n*100/view.length;
+ let circle=p?`<circle cx="80" cy="80" r="68" fill="none" stroke="${C[i]}" stroke-width="21" pathLength="100" stroke-dasharray="${Math.max(p-(p===100?0:.46),p*.7)} 100" stroke-dashoffset="-${start}"/>`:'';start+=p;
+ const line=btn('status','<span class="flex"><i class="dot" style="background:'+C[i]+'"></i>'+s+'</span><span><b>'+fmt(n)+'</b><small>'+pct(p)+'</small></span>','',s);
+ return {circle,line}
+ });
+ $('content').innerHTML=cards()+`<div class="charts"><section class="panel chart"><div class="row"><h2>${measure==='Shipments'?'Shipment volume':'Freight spend'}</h2>${select('measure',['Shipments','Freight'],measure)}</div>
+ <div class="legend"><span><i></i>Selected period</span><span><i class="dash"></i>Previous period</span></div>
+ <div class="plot" id="plot"></div></section>
+ <section class="panel breakdown"><h2>Shipment status</h2><div class="ring"><svg viewBox="0 0 160 160" role="img" aria-label="Shipment status breakdown">${stats.map(x=>x.circle).join('')}</svg><div class="middle"><b>${fmt(view.length)}</b><small>Shipments</small></div></div><div class="statrows">${stats.map(x=>x.line).join('')}</div></section></div><div id="ranking"></div>`;
+ draw();rankings(true);
+}
+function draw(){
+ const plot=$('plot');if(!plot)return;
+ let key=measure==='Shipments'?'n':'cost',a=series(view,days,to,key),b=series(older,days,A.shift(to,-days),key);
+ let first=data.reduce((d,r)=>d<r.shipped?d:r.shipped,end);for(let e of [...a,...b])if(e.d<first)e.v=null;
+ const w=Math.max(240,plot.clientWidth),h=Math.max(165,plot.clientHeight),left=key==='cost'?51:35,right=w-12,top=13,base=h-29;
+ const mx=Math.max(1,...a.concat(b).map(u=>u.v)),mag=10**Math.floor(Math.log10(mx/4)),step=Math.max(1,Math.ceil(mx/4/mag)*mag);
+ const x=i=>left+(right-left)*(i/(days-1)),y=v=>base-(base-top)*v/(step*4);
+ const label=(tx,ty,str,anchor='end')=>'<text x="'+tx+'" y="'+ty+'" text-anchor="'+anchor+'" font-size="12" fill="#6a778b">'+str+'</text>';
+ let svg='';
+ for(let j=0;j<=4;j++){let v=step*j,Y=y(v);svg+=label(left-9,Y+4,(key==='cost'?'₹':'')+(v>=1000?(v/1000)+'k':v))+'<path d="M'+left+' '+Y+'H'+right+'" stroke="#e5e9ef" stroke-dasharray="4 4"/>'}
+ const divs=Math.min(days-1,Math.max(2,Math.min(6,Math.floor((w-left)/72))));
+ for(let i=0;i<=divs;i++){let j=Math.round((days-1)*i/divs);svg+=label(x(j),h-4,date(a[j].d),i===0?'start':i===divs?'end':'middle')}
+ function line(arr,color,old){
+ let p=arr.map((e,i)=>[x(i),e.v==null?null:y(e.v)]).filter(e=>e[1]!=null);if(!p.length)return '';
+ let d='M'+p[0].join(' ');for(let i=1;i<p.length;i++){let [X,Y]=p[i],last=p[i-1],m=(X-last[0])*.36;d+=' C'+[last[0]+m,last[1],X-m,Y,X,Y].join(' ')}
+ return (old?'':'<path fill="url(#orange)" d="'+d+' L'+p.at(-1)[0]+' '+base+' H'+p[0][0]+'Z"/>')+'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+(old?'2':'2.7')+'" '+(old?'stroke-dasharray="5 5"':'')+'/>'+(old?'':'<circle cx="'+p.at(-1)[0]+'" cy="'+p.at(-1)[1]+'" r="4" fill="'+color+'" stroke="white" stroke-width="2"/>')
+ }
+ plot.innerHTML=`<svg role="img" aria-label="Daily ${measure.toLowerCase()} compared with the previous ${days} days"><defs><linearGradient id="orange" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ff793d" stop-opacity=".26"/><stop offset="1" stop-color="#ff9440" stop-opacity=".012"/></linearGradient></defs>${svg+line(b,'#9dacbf',true)+line(a,'#fa641f',false)}<g id="cursor"></g></svg><div class="hint" hidden id="hint"></div>`;
+ plot.onpointermove=e=>{
+ let i=Math.max(0,Math.min(days-1,Math.round((e.clientX-plot.getBoundingClientRect().left-left)*(days-1)/(right-left)))),f=key==='cost'?cash:fmt;
+ $('cursor').innerHTML='<path d="M'+x(i)+' '+top+'V'+base+'" stroke="#93a0ae" stroke-dasharray="3 4"/>'+(a[i].v==null?'':'<circle cx="'+x(i)+'" cy="'+y(a[i].v)+'" r="5" stroke="white" stroke-width="2" fill="#f56620"/>');
+ let tip=$('hint');tip.hidden=false;tip.innerHTML='<b>'+date(a[i].d,true)+' · '+f(a[i].v)+'</b><br>'+date(b[i].d,true)+' · '+f(b[i].v);tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)+(x(i)>w/2?-tip.offsetWidth-9:9)))+'px';tip.style.top='5px';
+ };
+ plot.onpointerleave=()=>{$('hint').hidden=true;$('cursor').innerHTML=''};
+}
+function empty(message='No shipments match this selection.'){return '<div class="empty panel"><h3>'+message+'</h3><p>Try another date range or clear the current filters.</p>'+btn('reset','Reset view')+'</div>'}
+function pagination(n){
+ if(n<=12)return '';
+ return '<div class="pagebar row"><span>'+fmt(pg*12+1)+'–'+fmt(Math.min(n,pg*12+12))+' of '+fmt(n)+'</span><div class="flex">'+btn('prev','Previous','','',pg===0?'disabled':'')+btn('next','Next','','',pg*12+12>=n?'disabled':'')+'</div></div>'
+}
+function table(head,body,tail=''){return '<div class="tablewrap"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'+tail}
+function rankings(short=false){
+ const seller=page==='sellers',k=seller?'seller':'carrier',name=seller?'Seller':'Carrier';
+ const root=$(short?'ranking':'content');
+ if(!view.length){root.innerHTML=empty();return}
+ grouped=Array.from(A.group(view,k),([label,rows])=>({label,...A.metrics(rows,end)}));
+ const best=grouped.filter(x=>x.del>=30).sort((a,b)=>b.otd-a.otd)[0];
+ const load=grouped.slice().sort((a,b)=>b.risk-a.risk)[0];
+ const insight=seller?(load.risk?'<strong>'+esc(load.label)+'</strong> has the most flagged shipments ('+fmt(load.risk)+') with '+cash(load.value)+' in order value to review.':'No flagged shipments for these sellers.'):(best?'<strong>'+esc(best.label)+'</strong> leads on-time delivery at '+pct(best.otd)+' across '+fmt(best.del)+' deliveries, among carriers with at least 30 deliveries.':'At least 30 deliveries per carrier are required for an on-time recommendation.');
+ if(short){sort='n';dir=-1}
+ grouped.sort((a,b)=>a[sort]==null?b[sort]==null?0:1:b[sort]==null?-1:dir*(sort==='label'?a.label.localeCompare(b.label):a[sort]-b[sort]));
+ const fields=[['label',name],['n','Shipments'],['otd','On-time delivery'],['rto','RTO rate'],['avg','Avg. freight'],['risk','Flagged']];
+ if(!short)fields.push([seller?'value':'cost',seller?'Flagged value':'Total freight'],['cod','COD share']);
+ const head=fields.map(([id,label])=>short?label:btn('sort',label+(id===sort?(dir>0?' ▲':' ▼'):''),'',id));
+ let rows=short?grouped.slice(0,5):grouped.slice(pg*12,pg*12+12);
+ let html=rows.map((m,i)=>{
+ let j=['Swiftline','NorthStar','ParcelJet','Roadway','Relay Express'].indexOf(m.label);if(j<0)j=m.label.length%5;
+ const color=['#ec6618','#385cd3','#7d4acd','#10836d','#b44562'][j];
+ const mark='<div class="mark" style="background:'+color+'15;color:'+color+'">'+(demo&&!seller?ico(['bolt','mount','plane','road','stack'][j]):esc(m.label.slice(0,2).toUpperCase()))+'</div>';
+ return '<tr tabindex="0" data-act="group" data-v="'+(short?i:pg*12+i)+'"><td><div class="item">'+mark+'<span class="ellipsis">'+esc(m.label)+'</span></div></td><td>'+fmt(m.n)+'</td><td>'+pct(m.otd)+(m.otd==null?'':'<span class="bar"><i style="width:'+m.otd+'%;background:'+(m.otd>=90?'#16a287':'#f68b3a')+'"></i></span>')+'</td><td>'+pct(m.rto)+'</td><td>'+cash(m.avg)+'</td><td>'+fmt(m.risk)+'</td>'+(!short?'<td>'+cash(seller?m.value:m.cost)+'</td><td>'+pct(m.cod)+'</td>':'')+'</tr>'
+ }).join('');
+ root.innerHTML=(short?'':'<div class="notice flex">'+ico('info')+'<span>'+insight+'</span></div>')+'<section class="panel tablepanel"><div class="table-head row"><h2>'+(seller?'Seller accounts':'Carrier performance')+'</h2>'+(short?btn('page','View all carriers','link','carriers'):'<small>Select a row for details</small>')+'</div>'+table(head,html,short?'':pagination(grouped.length))+'</section>';
+}
+function list(){
+ const queue=page==='exceptions',pool=queue?view.filter(r=>A.issue(r,end)):view;
+ $('content').innerHTML=(queue?'<div class="notice help">Includes carrier exceptions and overdue in-transit shipments. Resolve follow-ups here without changing the source shipment status. '+(demo?'Demo notes stay in this browser.':'Imported notes are session-only. Export before leaving.')+'</div>':'')+
+ '<div class="toolbar controls"><input type="search" id="query" aria-label="Search shipments" placeholder="Search AWB, seller, city or carrier" value="'+esc(query)+'">'+(queue?select('stage',modes,stage,'All follow-ups'):select('state',A.states,filter.status,'All statuses'))+'<small id="hits"></small></div><div id="matches"></div>';
+ rowsShown=pool;listRows()
+}
+function listRows(){
+ const queue=page==='exceptions',q=query.toLowerCase().trim();
+ out=rowsShown.filter(r=>(!queue||!stage||task(r).stage===stage)&&(!q||[r.awb,r.seller,r.city,r.carrier].some(v=>v.toLowerCase().includes(q)))).sort((a,b)=>queue?a.promised.localeCompare(b.promised):b.shipped.localeCompare(a.shipped));
+ $('hits').textContent=fmt(out.length)+' shipments';
+ if(!out.length){$('matches').innerHTML=empty();return}
+ let head=queue?['AWB','Seller','Carrier','Issue','Due','Owner','Follow-up']:['AWB','Shipped','Seller','Destination','Carrier','Status','Freight','Payment'];
+ let html=out.slice(pg*12,pg*12+12).map((r,i)=>{
+ let a=task(r),items=queue?[esc(r.seller),esc(r.carrier),r.status==='Exception'?'Carrier exception':'Overdue',date(r.promised),esc(a.owner||'Unassigned'),tag(a.stage,['#ae4115','#2859ac','#087957'][modes.indexOf(a.stage)],['#fff1e9','#edf3ff','#e7f8f0'][modes.indexOf(a.stage)])]:[date(r.shipped),esc(r.seller),esc(r.city),esc(r.carrier),stat(r.status),cash(r.freight),esc(r.payment)];
+ return '<tr tabindex="0" data-act="detail" data-v="'+(pg*12+i)+'"><td><b>'+esc(r.awb)+'</b></td>'+items.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('');
+ $('matches').innerHTML='<section class="panel tablepanel">'+table(head,html,pagination(out.length))+'</section>';
+}
+const kv=(key,value)=>'<div class="kv"><small>'+esc(key)+'</small><strong>'+esc(value)+'</strong></div>';
+function modal(title,body){
+ let el=$('popup');el.innerHTML='<div class="top row"><h2 id="modalTitle">'+esc(title)+'</h2>'+btn('close',ico('close'),'plain','','aria-label="Close"')+'</div><div class="pad stack">'+body+'</div>';el.setAttribute('aria-labelledby','modalTitle');if(!el.open)el.showModal();el.scrollTop=0
+}
+function detail(i){
+ const r=out[i],a=task(r),atRisk=A.issue(r,end);
+ modal('Shipment details','<div class="row wrap"><strong style="overflow-wrap:anywhere">'+esc(r.awb)+'</strong>'+stat(r.status)+'</div><div class="grid2">'+
+ [['Seller',r.seller],['Carrier',r.carrier],['City',r.city],['Payment',r.payment],['Shipped',date(r.shipped,true)],['Promised',date(r.promised,true)],['Delivered',date(r.delivered,true)],['Service',r.delivered?r.delivered<=r.promised?'On time':'Late':r.status==='RTO'?'Returned':end>r.promised?'Overdue':'Pending'],['Freight','₹'+r.freight.toFixed(2)],['Order value','₹'+r.order_value.toFixed(2)]].map(x=>kv(...x)).join('')+'</div>'+
+ (atRisk?'<h3>Exception follow-up</h3><p class="help">'+(r.status==='Exception'?'Check the carrier scan and confirm the next delivery attempt.':'Request a revised delivery estimate and update the seller.')+'</p><div class="grid2"><label>Owner<input maxlength="60" id="owner" value="'+esc(a.owner)+'" placeholder="Name or team"></label><label>Follow-up status'+select('progress',modes,a.stage)+'</label></div><label>Action notes<textarea id="notes" rows="3" maxlength="500" placeholder="Record the next step. Avoid personal data.">'+esc(a.note)+'</textarea></label><small>'+(demo?'Saved on this device when storage is available.':'Session only. Export your queue to retain edits.')+'</small>'+btn('save','Save follow-up','primary',i):''))
+}
+function groupPanel(i){
+ let m=grouped[i],k=page==='sellers'?'seller':'carrier';
+ modal(page==='sellers'?'Seller account':'Carrier details','<h3 style="overflow-wrap:anywhere">'+esc(m.label)+'</h3><div class="grid2">'+[['Shipments',fmt(m.n)],['Delivered',fmt(m.del)],['On-time delivery',pct(m.otd)],['Return to origin',pct(m.rto)],['Average freight',cash(m.avg)],['COD share',pct(m.cod)],['Flagged shipments',fmt(m.risk)],['Flagged order value',cash(m.value)]].map(x=>kv(...x)).join('')+'</div><div class="statusbox help">'+fmt(m.del-m.on)+' deliveries missed the promise date. '+fmt(m.ret)+' shipments returned to origin. '+(m.risk?'Review the flagged shipments to plan follow-ups.':'No shipments are currently flagged.')+'</div><div class="controls">'+btn('drill','View shipments','primary',i)+(m.risk?btn('risk','Review exceptions','',i):'')+'</div>')
+}
+function tell(msg){$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4000)}
+function filters(){
+ let labels={carrier:'Carrier',seller:'Seller',city:'Destination city',payment:'Payment type',status:'Shipment status'};
+ modal('Filters',Object.entries(labels).map(([k,v])=>'<label>'+v+select('f'+k,[...new Set(data.map(r=>r[k]))].sort(),filter[k],'All')+'</label>').join('')+'<div class="actions flex">'+btn('clear','Clear all')+btn('apply','Apply filters','primary')+'</div>')
+}
+function dates(){
+ modal('Shipment dates','<p class="help">Choose a dispatch window ending on or before the snapshot date. Each comparison uses the preceding window of equal length.</p><div class="controls">'+[7,14,30,60,90].map(n=>btn('span',n+' days',days===n&&to===end?'primary':'',n)).join('')+'</div><div class="grid2"><label>From<input type="date" id="start" value="'+A.shift(to,1-days)+'" max="'+end+'"></label><label>Through<input type="date" id="finish" value="'+to+'" max="'+end+'"></label></div><div id="error" class="error" role="alert"></div>'+btn('dateApply','Apply dates','primary'))
+}
+function guide(){
+ modal('Metric guide',[
+ ['Reporting window','All metrics use shipment date, including both selected dates. Outcomes reflect the latest snapshot, even for earlier cohorts. Days with no dispatches count as zero after the first shipment.'],
+ ['On-time delivery','Delivered on or before the promised date ÷ all delivered shipments. A dash means the denominator is zero.'],
+ ['Return to origin (RTO)','Returned shipments ÷ closed shipments (delivered + RTO). The status chart instead uses all shipments. Recent cohorts can be incomplete.'],
+ ['Average freight cost','Total freight in INR ÷ all shipments, rounded to the nearest rupee. This represents shipping charges, not profit.'],
+ ['Changes and trends','Counts and average freight use relative change. Rates use percentage points (pp). Trends show up to 14 days from the selected period. A comparison needs prior history.'],
+ ['Flagged shipments','Carrier exceptions plus shipments still in transit beyond their promise date at the snapshot. The navigation badge excludes resolved follow-ups. Flagged value is order value, not realized loss.'],
+ ['Other terms','AWB is the shipment tracking identifier. COD means cash on delivery. Seller and carrier rankings use the selected filters.'],
+ ['Portfolio project','ParcelPulse is an independent analytics project for Sahil Singh. All sample names and transactions are fictional. No carrier or e-commerce platform is connected.']
+ ].map(([t,x])=>'<div><h3>'+t+'</h3><p class="help">'+x+'</p></div>').join(''))
+}
+function source(){
+ modal('Data source','<div class="statusbox grid2">'+kv('Dataset',demo?'Synthetic demo':'Imported snapshot')+kv('Shipments',fmt(data.length))+kv('Snapshot',date(end,true))+kv('Sellers',fmt(A.group(data,'seller').size))+'</div><p class="help">This independent portfolio runs in your browser. No third-party logistics feed is connected. Imported records and notes stay in memory until you reload or switch datasets.</p>'+btn('import',ico('upload')+'Import CSV','primary')+btn('downloadData','Download full dataset')+(demo?'':btn('restore','Restore demo data'))+btn('guide','Metric definitions','link'))
+}
+function importer(){
+ modal('Import shipment CSV','<p class="help">Replace the current view with a shipment snapshot. Use anonymous IDs and remove personal details. Data stays in this tab. Reloading returns to the demo.</p>'+btn('template',ico('download')+'Download sample template')+
+ '<details><summary>File requirements</summary><p>UTF-8 CSV, up to 50,000 rows and 12 MB. One row per unique AWB. Use the template headers. Dates must be YYYY-MM-DD. Status must be Delivered, In transit, Exception or RTO. Supply delivered only for delivered rows. Use COD or Prepaid and nonnegative amounts in INR without symbols.</p></details><label>Reporting date<input type="date" id="asof" value="'+A.iso(Date.now()+19800000)+'" min="2000-01-01" max="2099-12-31"></label><label>Shipment file<input id="file" type="file" accept=".csv,text/csv"></label>'+(!demo?'<small>Export any imported follow-ups first. Replacing the snapshot clears those notes.</small>':'')+'<div id="error" role="alert" class="error"></div>'+btn('load','Validate and import','primary'))
+}
+function download(name,rows,fields){
+ const url=URL.createObjectURL(new Blob(['\ufeff'+A.csv(rows,fields)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.download='ParcelPulse_'+name+'.csv';a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+function exportData(){
+ if(page==='carriers'||page==='sellers'){
+ const k=page==='carriers'?'carrier':'seller';
+ download(page+'_'+to,grouped.map(m=>({[k]:m.label,shipments:m.n,delivered:m.del,on_time_pct:m.otd?.toFixed(2),rto_pct:m.rto?.toFixed(2),freight_inr:m.cost.toFixed(2),avg_freight_inr:m.avg?.toFixed(2),cod_pct:m.cod?.toFixed(2),flagged:m.risk,flagged_order_value_inr:m.value.toFixed(2)})),[k,'shipments','delivered','on_time_pct','rto_pct','freight_inr','avg_freight_inr','cod_pct','flagged','flagged_order_value_inr'])
+ }else{
+ const rows=page==='overview'?view:out;
+ download(page+'_'+to,rows.map(r=>A.issue(r,end)?{...r,...task(r)}:r),[...A.fields,'stage','owner','note'])
+ }
+}
+function go(id){
+ page=id;pg=0;query='';stage='';sort='n';dir=-1;document.body.classList.remove('menu');render();window.scrollTo(0,0)
+}
+function reset(){filter={};days=30;to=end;go(page)}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const act=b.dataset.act,v=b.dataset.v,n=Number(v),close=()=>$('popup').close();
+ switch(act){
+ case 'page':go(v);break;
+ case 'menu':document.body.classList.toggle('menu');break;
+ case 'data':source();break;
+ case 'guide':guide();break;
+ case 'close':close();break;
+ case 'dates':dates();break;
+ case 'span':to=end;days=n;close();go(page);break;
+ case 'dateApply':{
+ let a=$('start').value,z=$('finish').value,size=1+(Date.parse(z)-Date.parse(a))/86400000;
+ if(!A.datestr(a)||!A.datestr(z)||size<2||size>365||z>end){$('error').textContent='Select 2–365 days ending no later than '+date(end,true)+'.';return}
+ days=size;to=z;close();go(page);break}
+ case 'filters':filters();break;
+ case 'apply':filter={};for(let k of ['seller','city','carrier','payment','status'])if($('f'+k).value)filter[k]=$('f'+k).value;close();go(page);break;
+ case 'clear':filter={};close();go(page);break;
+ case 'remove':delete filter[v];go(page);break;
+ case 'reset':reset();break;
+ case 'status':filter.status=v;go('shipments');break;
+ case 'sort':dir=sort===v?-dir:v==='label'?1:-1;sort=v;pg=0;rankings();break;
+ case 'group':groupPanel(n);break;
+ case 'drill':case 'risk':filter[page==='sellers'?'seller':'carrier']=grouped[n].label;close();go(act==='risk'?'exceptions':'shipments');break;
+ case 'prev':case 'next':pg+=act==='prev'?-1:1;if(['shipments','exceptions'].includes(page))listRows();else rankings();break;
+ case 'detail':detail(n);break;
+ case 'save':work.set(out[n].awb,{owner:$('owner').value.trim(),stage:$('progress').value,note:$('notes').value.trim()});
+ if(demo)try{localStorage.setItem('pp-demo-1',JSON.stringify([...work]));persist=true}catch{persist=false}
+ close();render();tell(demo&&persist?'Follow-up saved in this browser':'Saved for this session. Export to keep a copy.');break;
+ case 'import':importer();break;
+ case 'template':download('template',A.sample(A.iso(Date.now()+19800000)).slice(-1200).filter((_,i)=>i%79===0));break;
+ case 'downloadData':download('snapshot_'+end,data);break;
+ case 'restore':if(!confirm('Replace the imported snapshot and its follow-ups with demo data?'))return;demo=true;end=demoDay;data=A.sample(end);readWork();close();page='overview';reset();break;
+ case 'export':exportData();break;
+ case 'load':{
+ const file=$('file').files[0],at=$('asof').value,err=$('error');
+ if(!file||file.size>12000000){err.textContent='Choose a CSV file up to 12 MB.';return}
+ b.disabled=true;try{
+ let loaded=A.parse(await file.text(),at);if(!b.isConnected||!$('popup').open)return;
+ const latest=loaded.reduce((max,r)=>r.shipped>max?r.shipped:max,'');
+ data=loaded;demo=false;work=new Map();end=at;to=latest<A.shift(end,-29)?latest:end;days=30;filter={};close();go('overview');tell(fmt(data.length)+' shipments imported')
+ }catch(ex){err.textContent=ex.message}finally{b.disabled=false}break}
+ }
+});
+document.addEventListener('input',e=>{if(e.target.id==='query'){query=e.target.value;pg=0;listRows()}});
+document.addEventListener('change',e=>{
+ const id=e.target.id,v=e.target.value;
+ if(id==='measure'){measure=v;overview()}
+ if(id==='state'){if(v)filter.status=v;else delete filter.status;pg=0;render()}
+ if(id==='stage'){stage=v;pg=0;listRows()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('menu');if(e.key==='Enter'&&e.target.matches('tr[data-act]'))e.target.click()});
+window.addEventListener('resize',()=>{if(page==='overview')draw()});
+render();
+</script></body></html>

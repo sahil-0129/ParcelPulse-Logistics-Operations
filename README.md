@@ -1,49 +1,57 @@
-# ParcelPulse | Logistics operations and seller analytics
+ParcelPulse | Which deliveries need a different carrier?
+Sahil Singh · Logistics analytics · India
+Dispatch period 30 November–29 December 2026 · Snapshot 29 December 2026
 
-An independent, AI-assisted portfolio case for Sahil Singh. All names, amounts and shipments in the example are synthetic. No employer, carrier or third-party data feed is involved.
+Recommendation — Test a carrier change in Kolkata first. Roadway had the lowest average freight cost across the network at ₹71.17 per shipment. But in Kolkata, it missed the promised date on 56 of 155 deliveries. A two-week pilot with NorthStar would help determine whether better reliability justifies the extra freight cost.
+This independent portfolio study uses synthetic e-commerce data. The carriers and sellers are fictional. The pilot is a proposal, and no savings have been measured.
 
-## Run
+[One-page case study](./ParcelPulse_Case_Study.pdf) · [Dashboard and data guide](./USAGE.md) · [SQL queries](./analysis/metrics.sql)
+Network performance
+The analysis covers 11,927 shipments dispatched in the final 30 days of a 90-day dataset. Each tracking number appears once.
+Metric	Result	Calculation
+Shipments	11,927	All dispatches in the selected period
+On-time delivery	91.96%	9,005 deliveries on or before the promised date ÷ 9,792 deliveries
+Return to origin (RTO)	6.82%	717 returns ÷ 10,509 closed shipments
+Average freight	₹84.14	₹10,03,559 in freight charges ÷ 11,927 shipments
+Closed shipments include deliveries and returns. At the snapshot date, 1,133 shipments were still in transit and 285 had an exception status. The delivery and return rates may change as those shipments close.
+Where Roadway fell behind
+Roadway delivered 63.87% of its Kolkata shipments on time, compared with 84.12% of its completed deliveries across all other cities. That gap makes Kolkata a useful starting point for investigating delays.
+Carrier in Kolkata	On time	Late	Delivered	On-time rate
+Relay Express	138	5	143	96.50%
+Swiftline	280	14	294	95.24%
+NorthStar	182	14	196	92.86%
+ParcelJet	142	16	158	89.87%
+Roadway	99	56	155	63.87%
+Why test NorthStar?
+NorthStar delivered on time 28.99 percentage points more often than Roadway in Kolkata. Its average freight charge there was ₹80.15 per dispatch versus ₹71.40 for Roadway. The proposed test asks whether the service improvement is worth the ₹8.75 difference per dispatch.
 
-Open dist/index.html in a modern browser. No installation, API credentials, server or internet access is required. All four files in dist must stay together. The separate single-file edition has all assets embedded. The default snapshot covers 1 October through 29 December 2026.
+The carriers may have handled different types of orders. The comparison alone cannot establish what would happen if the same shipments moved to NorthStar.
+Proposed two-week pilot
+1. Set the guardrails. Confirm carrier capacity and agree on a maximum cost per successful delivery and a minimum improvement in on-time delivery.
+2. Create comparable groups. Collect service level, weight band and destination postcode. The demo dataset does not include these fields.
+3. Randomize assignments. Within each group, randomly allocate eligible Kolkata shipments to Roadway or NorthStar for two weeks.
+4. Wait for outcomes. Once orders close, compare on-time rates, return rates and total freight spend per successful delivery for each carrier.
+5. Decide whether to expand. Increase NorthStar’s allocation only if the service improvement meets the agreed target and costs stay within the ceiling. Review the sample size and uncertainty before expanding.
+Two actions for operations and account teams
+Review cash-on-delivery returns
+Payment method	Closed shipments	Returns	RTO rate
+Cash on delivery (COD)	4,323	541	12.51%
+Prepaid	6,186	176	2.85%
+Compare COD and prepaid orders for the same sellers and routes. If the gap persists, test an order confirmation step for eligible COD shipments and track its effect on both returns and completed deliveries.
+Prioritize Trail Goods follow-ups
+Trail Goods had 43 flagged shipments with a combined order value of ₹91,849. Flagged shipments include carrier exceptions and shipments still in transit past the promised date.
 
-## Two-minute demonstration
+Assign overdue cases first, request revised delivery estimates and update the seller. Track actual losses separately from the value of the flagged orders.
+Explore the dashboard
+Open ParcelPulse_Dashboard.html locally in a browser. The dashboard works offline.
+- Under Carriers, open Filters and select Kolkata. Compare Roadway and NorthStar, then select a carrier to inspect individual shipments.
+- Under Overview, filter by payment type to compare COD and prepaid return rates.
+- Clear the filters, open Sellers and select Trail Goods. Choose Review exceptions to assign an owner, record the next action and export the queue.
+Reproduce the analysis
+The project includes [29,575 synthetic shipment records](./analysis/shipments.csv), a [Python analysis script](./analysis/analyze.py) and [five CSV reports](./analysis/reports/). Python runs the SQL in an in-memory SQLite database. JavaScript calculates the dashboard metrics independently.
 
-1. Start with 11,927 dispatches in the last 30 days. Select Freight in the chart to compare spend against the preceding period. The current cohort is larger, while average freight is almost flat.
-2. Open Carriers. Roadway has the lowest average freight cost and lowest on-time performance. Check for a specific service issue before moving all of its volume.
-3. Select Kolkata in Filters. Compare Roadway and NorthStar. Select Roadway and open its shipments. The 185 dispatches include 155 deliveries, of which 56 were late. Six shipments are currently flagged.
-4. Click Exceptions, select a tracking number, assign an owner, add the next action and save. The status represents an internal follow-up only. Export downloads the filtered queue as a CSV.
-5. Clear filters and open Sellers. Select Trail Goods to review 43 flagged shipments worth ₹91,849 at order value. Prioritize outreach, starting with overdue orders. The full value of an order is not a forecast loss.
-
-## Reproduce
-
-- dist/analytics.js holds the seeded simulator, validation rules and metric functions. dist/app.js handles interface state, filters and reporting.
-- analysis/shipments.csv contains 29,575 simulated shipment snapshots. The dataset represents five carriers, 12 sellers, ten cities and two payment modes. Each row is one tracking number.
-- Run `node checks.js` with Node 20+ to test the metrics and CSV reader. Regenerate the sample with `node checks.js analysis/shipments.csv`.
-- Run `python analysis/analyze.py` using Python 3.10+ with SQLite 3.25+ to rebuild the five reports in analysis/reports. No external packages are needed. SQL in analysis/metrics.sql uses temporary tables, conditional aggregation and a window function.
-- Run `python analysis/analyze.py my_snapshot.csv 2026-12-29` for another normalized snapshot. This replaces report CSVs. Preserve a separate copy before running. Never commit real business data to a public repository.
-- Run `node verify.js` after generating reports from the original sample to compare the SQL summary with the dashboard calculations.
-
-## Import and export
-
-Use Import CSV to get a sample template. Match the exact header names below. Specify the observation date on which the statuses were captured. Use anonymized identifiers. The page processes files in memory. No upload or analytics requests are made by the dashboard code.
-
-| Field | Meaning |
-| --- | --- |
-| awb | Unique tracking identifier, one row per shipment |
-| shipped | Dispatch date in YYYY-MM-DD format |
-| promised | Promised delivery date on or after dispatch |
-| delivered | Delivery date for delivered shipments only |
-| status | Delivered, In transit, RTO or Exception |
-| carrier, seller, city | Carrier, seller and destination labels |
-| payment | COD or Prepaid |
-| freight, order_value | Nonnegative INR amounts, up to two decimals, no currency symbols |
-
-Browser limits are 50,000 rows and 12 MB. Use UTF-8. The dashboard validates duplicates, dates, shipment states, missing fields and amounts before replacing the current dataset. Export downloads all matching rows across pages. The carrier and seller views export aggregate metrics. Shipment exports include follow-up attributes. Exported follow-up columns are excluded from re-import. Demo actions use device storage where available. Imported actions last only until reload or replacement. The demo does not notify couriers or other users.
-
-## Metric definitions
-
-- The filter window selects dispatch dates. Each status reflects the observation date. Outcomes of recent cohorts are still developing. Never interpret an older dispatch window as a historical reconstruction of the queue.
-- On-time delivery divides deliveries meeting the promise date by all deliveries. RTO divides returns by all closed shipments. The donut uses total shipments as denominator for every slice. A missing denominator displays a dash.
-- Freight uses the recorded amount on every shipment. The chart compares daily totals. Rate changes use percentage points and other changes use relative percentages.
-- Flagged means the source status is Exception or the shipment is still in transit after its promise date. The unresolved sidebar badge excludes resolved follow-ups, while performance reports retain all source flags.
-- The database is in memory for each analysis run. This is a single-user portfolio application. A production deployment would require authorized event feeds, identity and access controls, audit logs, monitoring and durable workflow storage.
+From the project root, run the following commands with Python 3.10+, SQLite 3.25+ and Node.js 20+.
+python analysis/analyze.py
+node checks.js
+node verify.js
+The first command rebuilds the CSV reports from the bundled sample. The checks validate shipment records and compare the dashboard calculations with the SQL results across reporting periods, carriers, sellers, payment methods and destinations.
